@@ -119,8 +119,8 @@ class User(Resource):
 # -----------------------------------------
 # ROUTES
 # -----------------------------------------
-api.add_resource(Users, "/api/users", "/api/users/")
-api.add_resource(User, "/api/users/<int:id>", "/api/users/<int:id>/")
+api.add_resource(Users, '/api/users')
+api.add_resource(User, '/api/users/<int:id>')
 
 
 # -----------------------------------------
