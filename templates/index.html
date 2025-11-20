@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Flask API UI - Advanced</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+
+    <button onclick="toggleDarkMode()">🌙 / ☀️ Dark Mode</button>
+
+    <h1>Flask API – User Management</h1>
+
+    <div id="toastContainer"></div>
+
+    <h2>Live Search User</h2>
+    <input id="liveSearch" placeholder="Type name..." onkeyup="liveSearchUsers()">
+
+    <br><br>
+
+    <!-- ⭐ ADVANCED SEARCH PANEL BUTTON -->
+    <button onclick="toggleSuperSearch()" style="padding:10px; background:#4285f4; color:white; border:none;">
+        🔍 Advanced Search
+    </button>
+
+    <!-- ⭐ COLLAPSIBLE SEARCH PANEL -->
+    <div id="superSearchPanel">
+        <div class="adv-container">
+            <input id="advName" class="adv-input" placeholder="Name…">
+            <input id="advEmail" class="adv-input" placeholder="Email…">
+            <input id="advId" class="adv-input" placeholder="ID…">
+            <label class="adv-check"><input type="checkbox" id="advCombine"> OR</label>
+            <button class="adv-btn" onclick="superSearch()">Search</button>
+            <button class="adv-btn" onclick="clearSuperSearch()">Clear</button>
+        </div>
+    </div>
+
+    <!-- ADD USER BUTTON -->
+    <button class="btn-add" onclick="openModal()">➕ Add New User</button>
+
+    <!-- UPDATE USER -->
+    <h2>Update User</h2>
+    <input id="updateId" placeholder="User ID" readonly style="background:#eee;">
+    <input id="updateName" placeholder="New Name">
+    <input id="updateEmail" placeholder="New Email">
+    <button class="btn-copy" onclick="updateUser()">Update</button>
+
+    <!-- USER LIST -->
+    <h2>All Users</h2>
+    <button onclick="loadUsers()">Refresh List</button>
+
+    <br>
+
+    <label style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+        <input type="checkbox" id="serverPaginationToggle" onchange="togglePaginationMode()">
+        Server-side pagination
+    </label>
+
+    <label>
+        Page size:
+        <select id="pageSizeSelect" onchange="changePageSize()" style="padding:5px;">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+        </select>
+    </label>
+
+    <table id="userTable">
+        <thead>
+            <tr>
+                <th class="sortable" onclick="sortTable('id')">
+                    ID <span id="sort-id" class="sort-icon"></span>
+                </th>
+                <th class="sortable" onclick="sortTable('name')">
+                    Name <span id="sort-name" class="sort-icon"></span>
+                </th>
+                <th class="sortable" onclick="sortTable('email')">
+                    Email <span id="sort-email" class="sort-icon"></span>
+                </th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="userBody"></tbody>
+    </table>
+
+    <div id="pagination"></div>
+
+    <!-- ⭐ ADD USER MODAL -->
+    <div id="addUserModalBg" class="modal-bg">
+        <div class="modal-box">
+            <h3>Add New User</h3>
+            <input id="modalName" placeholder="Name">
+            <input id="modalEmail" placeholder="Email">
+            <button onclick="createUserModal()">Save</button>
+            <button onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- ⭐ DELETE CONFIRM MODAL -->
+    <div id="deleteModalBg" class="modal-bg">
+        <div class="modal-box">
+            <h3>Confirm Deletion</h3>
+            <p>Are you sure you want to delete this user?</p>
+            <button onclick="closeDeleteModal()">Cancel</button>
+            <button style="background:#d9534f;color:white;" onclick="confirmDelete()">Delete</button>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
