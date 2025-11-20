@@ -1,6 +1,8 @@
 
 // ====== GLOBALS ======
-const API_URL = "http://localhost:5000/api/users";
+const API_URL = "/api/users";
+// const API_URL = "http://localhost:5000/api/users";
+
 let usersCache = [];
 let filteredUsers = [];
 let sortDir = { id: 1, name: 1, email: 1 };
